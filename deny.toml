@@ -7,7 +7,10 @@ all-features = true
 # RustSec vulnerabilities and unsound advisories are errors by default.
 # Unmaintained crates (e.g. chrono since RUSTSEC-2026-0543) fail too.
 unmaintained = "all"
-yanked = "deny"
+# A yanked version in Cargo.lock still builds and reaches no user of this
+# library (their own resolve skips it), so it only warns; Dependabot replaces
+# it after the cooldown. Vulnerabilities still fail the daily run.
+yanked = "warn"
 
 [licenses]
 # Add licenses here as dependencies need them, with the reason.
